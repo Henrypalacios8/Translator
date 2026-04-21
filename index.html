@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Translate</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    <!-- PDF.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf_viewer.min.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="brand">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 8l6 6"></path>
+                <path d="M4 14l6-6 2-3"></path>
+                <path d="M2 5h12"></path>
+                <path d="M7 2h1"></path>
+                <path d="M22 22l-5-10-5 10"></path>
+                <path d="M14 18h6"></path>
+            </svg>
+            Lumina Translate
+        </div>
+        <div>
+            <!-- Could add user profile here -->
+        </div>
+    </header>
+
+    <main>
+        <div class="tabs">
+            <button class="tab-btn active" id="tab-text">Text Translation</button>
+            <button class="tab-btn" id="tab-pdf">PDF Document</button>
+        </div>
+
+        <!-- Text Section -->
+        <section id="section-text" class="section active">
+            <div class="translator-container">
+                <!-- Source -->
+                <div class="text-area-wrapper">
+                    <select class="lang-select" id="source-lang">
+                        <option value="auto">Detect Language</option>
+                        <option value="en">English</option>
+                        <option value="es">Spanish</option>
+                        <option value="fr">French</option>
+                    </select>
+                    <textarea id="source-text" placeholder="Enter text to translate..."></textarea>
+                </div>
+
+                <!-- Controls -->
+                <div class="controls">
+                    <button class="swap-btn" title="Swap languages">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M7 16V4M7 4L3 8M7 4L11 8M17 8v12M17 20l4-4M17 20l-4-4" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Target -->
+                <div class="text-area-wrapper">
+                    <select class="lang-select" id="target-lang">
+                        <option value="es">Spanish</option>
+                        <option value="en">English</option>
+                        <option value="fr">French</option>
+                        <option value="de">German</option>
+                    </select>
+                    <textarea id="target-text" readonly placeholder="Translation will appear here..."></textarea>
+                </div>
+
+                <button class="translate-btn" id="translate-btn">Translate Text</button>
+            </div>
+        </section>
+
+        <!-- PDF Section -->
+        <section id="section-pdf" class="section">
+            <div class="pdf-upload-zone">
+                <input type="file" id="file-input" accept="application/pdf" style="display: none;" onchange="">
+                <label for="file-input" style="cursor: pointer;">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                        style="color: var(--accent); margin-bottom: 1rem;">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <h3>Click to upload PDF</h3>
+                    <p style="color: var(--text-muted); margin-top: 0.5rem;">Or drag and drop file here</p>
+                </label>
+            </div>
+
+            <div id="pdf-container">
+                <div id="pdf-wrapper" class="pdf-wrapper">
+                    <!-- Canvas and TextLayer will be injected here -->
+                </div>
+            </div>
+
+            <p style="text-align: center; margin-top: 1rem; color: var(--text-muted)">
+                <small>Tip: Click on any word in the PDF to see its translation.</small>
+            </p>
+        </section>
+    </main>
+
+    <div id="tooltip" class="tooltip">Loading...</div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
